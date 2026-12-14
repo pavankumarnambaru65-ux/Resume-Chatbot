@@ -1,7 +1,4 @@
-import os
 import streamlit as st
-
-from dotenv import load_dotenv
 from pypdf import PdfReader
 
 from langchain_text_splitters import RecursiveCharacterTextSplitter
@@ -13,9 +10,9 @@ from langchain_google_genai import ChatGoogleGenerativeAI
 # Load Environment Variables
 # ---------------------------------------------------
 
-load_dotenv()
+# Load API Key from Streamlit Secrets
 
-GOOGLE_API_KEY = os.getenv("GOOGLE_API_KEY")
+GOOGLE_API_KEY = st.secrets["GOOGLE_API_KEY"]
 
 # ---------------------------------------------------
 # Streamlit Configuration
