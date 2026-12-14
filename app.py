@@ -26,7 +26,7 @@ st.set_page_config(
 
 st.title("🤖 Alexa 2.0")
 
-st.markdown("### Upload your Resume and chat with AI")
+st.markdown("### Upload your Document and chat with AI")
 
 # ---------------------------------------------------
 # Session State
@@ -47,10 +47,10 @@ if "llm" not in st.session_state:
 
 with st.sidebar:
 
-    st.header("Resume Upload")
+    st.header("Document Upload")
 
     uploaded_file = st.file_uploader(
-        "Upload Resume",
+        "Upload Document",
         type=["pdf"]
     )
 
@@ -64,7 +64,7 @@ with st.sidebar:
 
 if uploaded_file:
 
-    st.success("✅ Resume Uploaded Successfully")
+    st.success("✅ Document Uploaded Successfully")
 
     reader = PdfReader(uploaded_file)
 
@@ -77,7 +77,7 @@ if uploaded_file:
         if page_text:
             text += page_text
 
-    st.subheader("📄 Resume Preview")
+    st.subheader("📄 Document Preview")
 
     st.write(text[:1000])
 
@@ -155,7 +155,7 @@ for message in st.session_state.messages:
 # Chat Input
 # ---------------------------------------------------
 
-question = st.chat_input("Ask anything about the uploaded resume...")
+question = st.chat_input("Ask anything about the uploaded document...")
 
 if question:
 
@@ -175,7 +175,7 @@ if question:
 
     if st.session_state.retriever is None:
 
-        answer = "⚠️ Please upload a resume first."
+        answer = "⚠️ Please upload a document first."
 
     else:
 
@@ -188,16 +188,16 @@ if question:
             context += doc.page_content + "\n\n"
 
         prompt = f"""
-You are an AI Resume Assistant.
+You are an AI Document Assistant.
 
-Answer ONLY from the resume context.
+Answer ONLY from the document context.
 
-If the answer is not available in the resume,
+If the answer is not available in the document,
 reply:
 
-"I couldn't find that information in the uploaded resume."
+"I couldn't find that information in the uploaded document."
 
-Resume Context:
+Document Context:
 
 {context}
 
