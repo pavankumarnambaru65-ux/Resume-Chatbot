@@ -6,3 +6,4 @@ langchain-huggingface==0.3.1
 langchain-community==0.3.31
 langchain-google-genai==2.1.12
 chromadb==1.5.9
+sentence-transformers>=5.2.0
