@@ -1,140 +1,132 @@
-# 🤖 AI Resume Assistant
+# 🤖 AI Document Assistant – Alexa 2.0
 
-An AI-powered Resume Assistant built using Streamlit, LangChain, HuggingFace Embeddings, ChromaDB, and Google Gemini.
+An AI-powered Document Assistant built using Python, Streamlit, LangChain, HuggingFace Embeddings, ChromaDB, and Google Gemini.
 
-The application allows users to upload a resume in PDF format and ask questions about the resume using Retrieval-Augmented Generation (RAG).
+This application allows users to upload a document in PDF format and interact with it through natural language questions using Retrieval-Augmented Generation (RAG).
 
-----------------------
+## 🚀 Live Demo
 
-## 📌 Features
+**Try the application:** [AI Resume Assistant – Alexa 2.0](https://pavankumarnambaru65-ux-resume-chatbot-app-ai6dej.streamlit.app/)
 
-- 📄 Upload Resume PDF
-- ✂️ Extract Resume Text
-- 🧩 Split Resume into Chunks
-- 🧠 Generate Semantic Embeddings
-- 🗄️ Store Embeddings in ChromaDB
-- 🔍 Retrieve Relevant Resume Information
-- 🤖 Generate AI Responses using Google Gemini
-- 💬 Interactive Chat Interface
+## ✨ Features
 
-----------------------
+- 📄 Upload document in PDF format
+- 📝 Extract text from PDF documents
+- ✂️ Split documents into manageable text chunks
+- 🧠 Generate semantic embeddings using HuggingFace
+- 🗄️ Store embeddings in ChromaDB
+- 🔍 Retrieve relevant information using semantic search
+- 🤖 Generate contextual answers using Google Gemini
+- 💬 Interactive Streamlit chat interface
 
-## 🛠️ Tech Stack
+## 🛠️ Technology Stack
 
 | Technology | Purpose |
-|------------|---------|
-| Python | Programming Language |
-| Streamlit | Web Application Framework |
-| LangChain | RAG Framework |
-| HuggingFace | Text Embeddings |
-| ChromaDB | Vector Database |
-| Google Gemini | Large Language Model |
-| PyPDF | PDF Text Extraction |
+|---|---|
+| Python | Programming language |
+| Streamlit | Web application framework |
+| LangChain | RAG pipeline orchestration |
+| HuggingFace | Text embeddings |
+| Sentence Transformers | Embedding model support |
+| ChromaDB | Vector database |
+| Google Gemini | LLM for answer generation |
+| PyPDF | PDF text extraction |
 
-----------------------
-
-## 🏗️ Architecture
+## 🏗️ RAG Architecture
 
 ```text
-                 Resume PDF
-                      │
-                      ▼
-               PDF Text Extraction
-                      │
-                      ▼
-               Text Chunking
-                      │
-                      ▼
+             Resume PDF
+                 |
+                 v
+          PDF Text Extraction
+                 |
+                 v
+             Text Chunking
+                 |
+                 v
         HuggingFace Embeddings
-                      │
-                      ▼
-            Chroma Vector Database
-                      │
-                      ▼
-                Retriever (Top-K)
-                      │
-                      ▼
-              Google Gemini LLM
-                      │
-                      ▼
-              AI Generated Answer
+                 |
+                 v
+         ChromaDB Vector Store
+                 |
+                 v
+          Semantic Retrieval
+                 |
+                 v
+          Google Gemini LLM
+                 |
+                 v
+          AI Generated Answer
+                 |
+                 v
+             Streamlit UI
 ```
 
-----------------------
+## ⚙️ Local Installation
 
-## 🚀 Installation
-
-Follow the steps below to set up and run the project locally.
-
-### 1️⃣ Clone the Repository
+### 1. Clone the repository
 
 ```bash
 git clone https://github.com/pavankumarnambaru65-ux/Resume-Chatbot.git
 ```
 
-### 2️⃣ Navigate to Project Folder
+### 2. Navigate to the project
 
 ```bash
 cd Resume-Chatbot
 ```
 
-### 3️⃣ Create Virtual Environment
+### 3. Create a virtual environment
 
 ```bash
 python -m venv venv
 ```
 
-### 4️⃣ Activate Virtual Environment
+### 4. Activate the environment
 
-#### macOS/Linux
+**macOS/Linux:**
 
 ```bash
 source venv/bin/activate
 ```
 
-#### Windows
+**Windows:**
 
 ```bash
 venv\Scripts\activate
 ```
 
-### 5️⃣ Install Dependencies
+### 5. Install dependencies
 
 ```bash
 pip install -r requirements.txt
 ```
 
-----------------------
+### 6. Configure API Key
 
-## 🔑 Environment Variables
+Create a folder named `.streamlit` in the project root.
 
-Create a `.env` file in the project root and add your Google Gemini API key.
+Inside it, create `secrets.toml`:
 
-```env
-GOOGLE_API_KEY=YOUR_GOOGLE_API_KEY
+```toml
+GOOGLE_API_KEY = "YOUR_GOOGLE_GEMINI_API_KEY"
 ```
 
-> **Note:** Never upload your `.env` file or API key to GitHub. The `.env` file is already included in `.gitignore`.
+Never upload your actual API key to GitHub.
 
----------------------
-
-## ▶️ Run the Application
-
-Run the following command to start the Streamlit application.
+### 7. Run the application
 
 ```bash
 streamlit run app.py
 ```
 
-After running the application, open your browser and navigate to:
+Open the application at:
 
-http://localhost:8501
-
---------------------
+`http://localhost:8501`
 
 ## 💬 Sample Questions
 
-Try asking questions like:
+Try asking questions such as:
 
 - What are my technical skills?
 - Summarize my resume.
@@ -145,26 +137,25 @@ Try asking questions like:
 - What tools have I worked with?
 - Tell me about my work experience.
 
--------------------------
+## ☁️ Deployment
+
+The application is deployed using **Streamlit Community Cloud**.
+
+- Source code: GitHub
+- Hosting: Streamlit Community Cloud
+- API key management: Streamlit Secrets
 
 ## 👨‍💻 Author
 
 **Pavan Kumar**
 
 - GitHub: https://github.com/pavankumarnambaru65-ux
-- LinkedIn: (https://www.linkedin.com/in/pavan-nambaru-plsqldeveloper/)
-
----------------------
+- LinkedIn: https://www.linkedin.com/in/pavan-nambaru-plsqldeveloper/
 
 ## 📄 License
 
 This project is licensed under the MIT License.
 
----------------------
+---
 
-## ⭐ Support
-
-If you found this project useful, please consider giving it a ⭐ on GitHub.
-
-Your support motivates me to build more open-source AI projects.
-
+⭐ If you find this project useful, consider giving the repository a star!
